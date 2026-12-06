@@ -64,34 +64,16 @@ code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:.88em}
 </head>
 <body>
 <div class="wrap">
-  <h1>나이스 출결 도우미 <span style="font-size:.9rem;color:var(--muted)">v13</span></h1>
+  <h1>나이스 출결 도우미 <span style="font-size:.9rem;color:var(--muted)">v14</span></h1>
   <p class="sub">출결앱 자료를 나이스 일일출결에 자동 입력해요.</p>
 
   <div class="card">
-    <h2><span class="step">1</span>파일 확인 <span class="hint" style="font-weight:400">(선택)</span></h2>
-    <label id="dropZone" class="drop file-drop">출결 파일을 끌어다 놓거나 클릭<input type="file" id="file" accept=".csv,.enc,.txt,text/csv"></label>
-    <div class="row">
-      <input type="password" id="pw" placeholder="비밀번호" autocomplete="off" style="width:130px;border:1px solid var(--line);border-radius:8px;padding:7px;background:var(--bg);color:var(--text)">
-      <select id="month" style="border:1px solid var(--line);border-radius:8px;padding:7px;background:var(--bg);color:var(--text)"><option value="">전체</option></select>
-      <button id="clearBtn">지우기</button>
-      <input type="hidden" id="year">
-    </div>
-    <div class="summary" id="summary" style="margin-top:12px"></div>
-    <div class="tblwrap"><table class="tbl" id="tbl"><thead><tr><th>날짜</th><th>번호</th><th>구분</th><th>칸</th><th>사유</th><th>상태</th></tr></thead><tbody></tbody></table></div>
-  </div>
-
-  <div class="card">
-    <h2><span class="step">2</span>나이스에서 실행</h2>
+    <h2><span class="step">1</span>즐겨찾기 추가 <span class="hint" style="font-weight:400">(처음 한 번만)</span></h2>
     <div class="bm-row">
       <a id="bm" class="bm" href="#">📋 나이스 출결입력</a>
-      <span class="pill" style="font-weight:700">v13</span>
-      <span class="hint">← 이 버튼을 즐겨찾기 막대로 끌어다 놓기 (처음 한 번)</span>
+      <span class="pill" style="font-weight:700">v14</span>
     </div>
-    <ol class="guide">
-      <li>나이스 <b>일일출결관리(담임용)</b> 화면을 열어요.</li>
-      <li>즐겨찾기의 <b>📋 나이스 출결입력</b>을 눌러요.</li>
-      <li>패널에 비밀번호 → 파일 놓기 → <b>[▶ 전체 자동 실행]</b></li>
-    </ol>
+    <p class="hint" style="margin:4px 0 0">위 파란 버튼을 브라우저 위쪽 <b>즐겨찾기 막대</b>로 끌어다 놓으세요.</p>
     <details style="margin-top:10px">
       <summary class="hint" style="cursor:pointer">끌어다 놓기가 안 될 때</summary>
       <ol class="guide hint">
@@ -102,6 +84,28 @@ code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:.88em}
       <textarea id="codeOut" class="codebox" readonly style="display:none"></textarea>
     </details>
   </div>
+
+  <div class="card">
+    <h2><span class="step">2</span>나이스에서 실행</h2>
+    <ol class="guide">
+      <li>나이스 <b>일일출결관리(담임용)</b> 화면을 열어요.</li>
+      <li>즐겨찾기의 <b>📋 나이스 출결입력</b>을 눌러요.</li>
+      <li>패널에 파일 놓기 + 비밀번호 입력 (순서 상관없음) → <b>[▶ 전체 자동 실행]</b></li>
+    </ol>
+  </div>
+
+  <details class="card" id="previewBox">
+    <summary class="hint" style="cursor:pointer;font-size:.95rem">📄 파일 미리 확인 <span style="font-weight:400">(선택 · 나이스에 들어가기 전에 오류를 미리 보고 싶을 때)</span></summary>
+    <label id="dropZone" class="drop file-drop" style="margin-top:12px">출결 파일을 끌어다 놓거나 클릭<input type="file" id="file" accept=".csv,.enc,.txt,text/csv"></label>
+    <div class="row">
+      <input type="password" id="pw" placeholder="비밀번호" autocomplete="off" style="width:130px;border:1px solid var(--line);border-radius:8px;padding:7px;background:var(--bg);color:var(--text)">
+      <select id="month" style="border:1px solid var(--line);border-radius:8px;padding:7px;background:var(--bg);color:var(--text)"><option value="">전체</option></select>
+      <button id="clearBtn">지우기</button>
+      <input type="hidden" id="year">
+    </div>
+    <div class="summary" id="summary" style="margin-top:12px"></div>
+    <div class="tblwrap"><table class="tbl" id="tbl"><thead><tr><th>날짜</th><th>번호</th><th>구분</th><th>칸</th><th>사유</th><th>상태</th></tr></thead><tbody></tbody></table></div>
+  </details>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -110,7 +114,7 @@ code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:.88em}
 async function RUNNER(CORE) {
   const K = CORE();
   let DATA = [], TEXT = '', pickM = null;
-  const VER = 'v13';
+  const VER = 'v14';
   const PANEL_ID = 'neisAttHelperPanel';
   const old = document.getElementById(PANEL_ID); if (old) old.remove();
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -234,7 +238,7 @@ async function RUNNER(CORE) {
   body.appendChild(h('div', 'padding:8px 12px;font-size:12px;color:#b25e00;background:#fff7e8', '출결마감은 직접 해 주세요.'));
   panel.appendChild(body);
   document.body.appendChild(panel);
-  xBtn.onclick = () => { stopReq = true; DATA = []; TEXT = ''; try { window.removeEventListener('dragover', blockOver, true); window.removeEventListener('drop', blockDrop, true); } catch (e) {} panel.remove(); };
+  xBtn.onclick = () => { stopReq = true; DATA = []; TEXT = ''; PENDING = ''; try { window.removeEventListener('dragover', blockOver, true); window.removeEventListener('drop', blockDrop, true); } catch (e) {} panel.remove(); };
   minBtn.onclick = () => { body.style.display = body.style.display === 'none' ? 'flex' : 'none'; };
   (() => { let sx, sy, ox, oy; head.addEventListener('mousedown', e => { if (e.target.tagName === 'BUTTON') return; const r = panel.getBoundingClientRect(); sx = e.clientX; sy = e.clientY; ox = r.left; oy = r.top;
     const mv = ev => { panel.style.left = (ox + ev.clientX - sx) + 'px'; panel.style.top = (oy + ev.clientY - sy) + 'px'; panel.style.right = 'auto'; panel.style.bottom = 'auto'; };
@@ -283,17 +287,32 @@ async function RUNNER(CORE) {
   }
   fileBtn.onclick = () => { if (!busy) fileIn.click(); };
   fileIn.onchange = () => { const f = fileIn.files[0]; fileIn.value = ''; if (f) handleFile(f); };
-  async function handleFile(f) {
-    if (busy) { log('진행 중에는 파일을 바꿀 수 없어요.', 'warn'); return; }
-    let t = K.readFileText(await f.arrayBuffer());
-    if (t.startsWith('NEISATT1')) {
-      if (!pwIn.value) { log('비밀번호를 먼저 넣고 다시 파일을 열어 주세요.', 'warn'); pwIn.focus(); return; }
-      try { t = await K.decryptText(t, pwIn.value); } catch (e) { log('✖ 비밀번호가 맞지 않아요.', 'err'); return; }
-      
-    }
-    pwIn.value = '';
+  /* 암호 걸린 파일: 비밀번호를 먼저 넣었든 나중에 넣었든 열 수 있게 잠깐 들고 있어요 (메모리에만) */
+  let PENDING = '';
+  async function unlock() {
+    if (!PENDING || !pwIn.value) return;
+    let t;
+    try { t = await K.decryptText(PENDING, pwIn.value); }
+    catch (e) { log('✖ 비밀번호가 맞지 않아요. 다시 입력하고 Enter를 누르세요.', 'err'); pwIn.value = ''; pwIn.focus(); return; }
+    PENDING = ''; pwIn.value = '';
     TEXT = t; pickM = null; loadText();
   }
+  async function handleFile(f) {
+    if (busy) { log('진행 중에는 파일을 바꿀 수 없어요.', 'warn'); return; }
+    const t = K.readFileText(await f.arrayBuffer());
+    if (t.startsWith('NEISATT1')) {
+      PENDING = t;
+      if (!pwIn.value) { log('🔒 암호가 걸린 파일이에요. 비밀번호를 입력하고 Enter를 누르세요.', 'warn'); pwIn.focus(); return; }
+      await unlock(); return;
+    }
+    PENDING = ''; pwIn.value = '';
+    TEXT = t; pickM = null; loadText();
+  }
+  /* 나이스 화면이 키 입력을 가로채지 않게 막고, Enter로 암호 풀기 */
+  ['keydown', 'keyup', 'keypress'].forEach(n => pwIn.addEventListener(n, e => {
+    e.stopPropagation();
+    if (n === 'keydown' && e.key === 'Enter') { e.preventDefault(); if (PENDING) unlock(); else log('비밀번호를 받았어요. 이제 파일을 이 패널에 놓으세요.'); }
+  }));
   /* 드래그앤드롭: 패널에 놓으면 열기. 패널 밖에 잘못 놓아도 나이스 화면이 파일로 바뀌지 않게 막아요. */
   const hasFiles = e => e.dataTransfer && [...(e.dataTransfer.types || [])].includes('Files');
   const dropHint = h('div', 'position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(47,107,255,.12);border:3px dashed #2f6bff;border-radius:12px;color:#2f6bff;font-weight:700;font-size:15px;pointer-events:none', '여기에 출결 파일을 놓으세요');
@@ -312,7 +331,7 @@ async function RUNNER(CORE) {
   window.addEventListener('dragover', blockOver, true);
   window.addEventListener('drop', blockDrop, true);
   mSel.onchange = () => { if (busy) return; pickM = mSel.value; loadText(); };
-  wipeBtn.onclick = () => { if (busy) return; DATA = []; TEXT = ''; pickM = null; pwIn.value = ''; mSel.innerHTML = ''; logBox.innerHTML = ''; renderList(); refreshInfo(); log('자료를 지웠어요.'); };
+  wipeBtn.onclick = () => { if (busy) return; DATA = []; TEXT = ''; PENDING = ''; pickM = null; pwIn.value = ''; mSel.innerHTML = ''; logBox.innerHTML = ''; renderList(); refreshInfo(); log('자료를 지웠어요.'); };
   const setState = (i, text, color) => { rows[i].st.textContent = text; rows[i].st.style.color = color; };
 
   /* 화면에 조회된 날짜: 자료의 날짜 → 조회조건 날짜 → 날짜칸 순서로 확인 (저장 기록이 없는 날은 자료 날짜가 비어 있음) */
@@ -587,7 +606,7 @@ async function RUNNER(CORE) {
   stopBtn.onclick = () => { stopReq = true; log('지금 날짜가 끝나면 멈춰요…', 'warn'); };
 
   renderList(); refreshInfo();
-  log('비밀번호를 넣고 파일을 이 패널에 놓으세요.');
+  log('출결 파일을 이 패널에 놓으세요. (암호 파일이면 비밀번호는 앞이든 뒤든 넣으면 돼요)');
 }
 
 /* ===================== 공통: 파일 해석 (메모리에서만 처리, 어디에도 저장하지 않음) ===================== */
@@ -757,11 +776,12 @@ $('copyBm').onclick = async () => {
 $('copy').onclick = async () => {
   const code = buildCode();
   try { await navigator.clipboard.writeText(code); toast('복사했어요. 나이스 콘솔에 붙여넣으세요.'); }
-  catch (e) { const t = $('codeOut'); t.style.display = ''; t.closest('details').open = true; t.select(); try { document.execCommand('copy'); toast('복사했어요.'); } catch (_) { toast('아래 칸에서 직접 복사해 주세요.'); } }
+  catch (e) { const t = $('codeOut'); t.style.display = ''; t.parentElement.open = true; t.select(); try { document.execCommand('copy'); toast('복사했어요.'); } catch (_) { toast('아래 칸에서 직접 복사해 주세요.'); } }
 };
 $('clearBtn').onclick = () => { TEXT = ''; pickM = null; $('pw').value = ''; analyze(); toast('화면의 자료를 지웠어요.'); };
 $('file').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) openFile(f); };
 function openFile(f) {
+  $('previewBox').open = true;
   f.arrayBuffer().then(async buf => {
     let t = C.readFileText(buf);
     if (t.startsWith('NEISATT1')) {
